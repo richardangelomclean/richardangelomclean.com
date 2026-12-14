@@ -28,7 +28,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -40,60 +40,26 @@
     "url": "https://richardangelomclean.com",
     "image": "https://richardangelomclean.com/assets/headshot.jpg",
     "email": "mailto:richard@richardangelomclean.com",
-    "jobTitle": [
-      "Live Multi-Camera Director",
-      "Producer",
-      "Technical Director"
-    ],
+    "jobTitle": ["Live Multi-Camera Director", "Producer", "Technical Director"],
     "description": "Emmy-winning live multi-camera director, producer, and technical director based in Seattle, with 16+ years leading complex live stream productions. Specializes in translating leadership vision into executable production plans for ambitious live stream series and shows.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Seattle",
-      "addressRegion": "WA",
-      "addressCountry": "US"
-    },
+    "address": { "@type": "PostalAddress", "addressLocality": "Seattle", "addressRegion": "WA", "addressCountry": "US" },
     "knowsAbout": [
-      "Live multi-camera direction",
-      "Live stream production",
-      "Technical direction",
-      "EVS replay operation coordination",
-      "vMix production systems",
-      "Bitfocus Companion switching controls",
-      "IMAG (image magnification)",
-      "Remote and virtual production workflows",
-      "Live show calling",
-      "Esports broadcasting",
-      "Live music production",
-      "Live event production"
+      "Live multi-camera direction", "Live stream production", "Technical direction",
+      "EVS replay operation coordination", "vMix production systems", "Bitfocus Companion switching controls",
+      "IMAG (image magnification)", "Remote and virtual production workflows", "Live show calling",
+      "Esports broadcasting", "Live music production", "Live event production"
     ],
     "hasCredential": [
-      {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "award",
-        "name": "Emmy Award",
-        "description": "Awarded for work on Sessions in Place"
-      }
+      { "@type": "EducationalOccupationalCredential", "credentialCategory": "award", "name": "Emmy Award", "dateCreated": "2022", "description": "Awarded in 2022 for work on Sessions in Place" }
     ],
     "affiliation": [
-      {
-        "@type": "Organization",
-        "name": "Relay Station Creative",
-        "url": "https://relaystationcreative.com",
-        "description": "Live streaming production company helping coaching communities showcase member transformations"
-      },
-      {
-        "@type": "EducationalOrganization",
-        "name": "University of Washington",
-        "department": "Communication Leadership Program"
-      }
+      { "@type": "Organization", "name": "Relay Station Creative", "url": "https://relaystationcreative.com", "description": "Seattle-based live streaming and video production company" },
+      { "@type": "EducationalOrganization", "name": "University of Washington", "department": "Communication Leadership Program" }
     ],
     "teaches": {
       "@type": "Course",
       "name": "Building Community Through Live Streaming",
-      "provider": {
-        "@type": "EducationalOrganization",
-        "name": "University of Washington"
-      },
+      "provider": { "@type": "EducationalOrganization", "name": "University of Washington" },
       "description": "Graduate course translating professional multi-camera production into tools and frameworks for marketing and communications professionals."
     },
     "workExamples": [
@@ -114,18 +80,12 @@
       "National Network of Library Medicine / All of Us Research Program - Technical Producer",
       "Wisconsin Democrats: Veep & West Wing Reunion - Technical Producer"
     ],
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Relay Station Creative"
-    },
+    "worksFor": { "@type": "Organization", "name": "Relay Station Creative" },
     "subjectOf": {
       "@type": "NewsArticle",
       "headline": "How a Seattle-area pandemic project won an Emmy Award",
       "url": "https://www.seattletimes.com/entertainment/music/how-pandemic-project-sessions-in-place-won-an-emmy-award/",
-      "publisher": {
-        "@type": "Organization",
-        "name": "The Seattle Times"
-      }
+      "publisher": { "@type": "Organization", "name": "The Seattle Times" }
     },
     "sameAs": [
       "https://www.linkedin.com/in/richard-angelo-mclean/",
@@ -140,185 +100,175 @@
   }
   </script>
 
-  <!-- Wistia Player -->
+  <!-- Wistia Player (video case studies) -->
   <script src="https://fast.wistia.com/player.js" async></script>
 
-  <!-- Styles -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 
   <!-- Navigation -->
-  <nav class="nav" aria-label="Primary">
-    <div class="container nav__inner">
-      <a class="nav__brand" href="#top">Richard Angelo McLean</a>
+  <header class="nav" id="top-nav">
+    <div class="wrap nav__inner">
+      <a class="nav__name" href="#top">Richard Angelo McLean</a>
       <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <span class="nav__toggle-bars" aria-hidden="true">
-          <span class="nav__toggle-bar"></span>
-          <span class="nav__toggle-bar"></span>
-          <span class="nav__toggle-bar"></span>
-        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <ul class="nav__links" id="nav-links" role="list">
-        <li><a class="nav__link nav__link--active" href="#work">My Work</a></li>
+      <ul class="nav__links" id="nav-links">
+        <li><a class="nav__link" href="#work">My Work</a></li>
         <li><a class="nav__link" href="#about">About</a></li>
         <li><a class="nav__link" href="#influences">How I Think</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li><a class="btn" href="https://calendly.com/richard-mclean-relay-station/book-a-call" target="_blank" rel="noopener noreferrer">Book a call</a></li>
       </ul>
     </div>
-  </nav>
+  </header>
 
   <main id="top">
 
     <!-- Hero -->
-    <section class="hero container" aria-labelledby="hero-heading">
-      <h1 id="hero-heading" class="hero__headline hero__headline--nowrap">
-        Live <span class="accent">Multi&#8209;Camera</span> Production
-      </h1>
+    <section class="wrap hero" aria-labelledby="hero-heading">
+      <p class="label">Director &nbsp;·&nbsp; Technical Director &nbsp;·&nbsp; Technical Producer</p>
+      <h1 id="hero-heading" class="hero__title">Live <span class="accent">Multi&#8209;Camera</span><br class="br-phone" /> Production</h1>
 
-      <div class="hero__reel" id="reel">
-        <iframe src="https://player.vimeo.com/video/1181382845?title=0&amp;byline=0&amp;portrait=0"
-                title="Richard Angelo McLean reel"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowfullscreen></iframe>
-      </div>
+      <button class="media-button reel" type="button" id="reel-button" aria-label="Watch the reel">
+        <img src="assets/projects/posters/red-bull-home-ground.jpg" alt="" />
+        <span class="play" aria-hidden="true">
+          <span class="play__circle"><svg viewBox="0 0 32 36"><path d="M4 2L30 18L4 34Z" fill="currentColor"/></svg></span>
+          Watch the reel
+        </span>
+      </button>
 
-      <p class="hero__positioning">
-        <span class="hero__nowrap">I help production teams</span><br />
-        <span class="hero__nowrap">engineer and execute</span><br />
-        <span class="hero__nowrap"><span class="accent accent--regular">multi&#8209;camera</span> live streams.</span>
-      </p>
-
-      <div class="hero__cta">
-        <a class="hero__cta-btn" href="https://calendly.com/richard-mclean-relay-station/book-a-call" target="_blank" rel="noopener noreferrer">Book an intro call</a>
-        <p class="hero__cta-alt">Email me at richard@richardangelomclean.com</p>
+      <div class="positioning">
+        <div>
+          <p class="statement">I help production teams<br class="br-desk" /> engineer and execute<br class="br-desk" /> <mark>multi&#8209;camera live streams.</mark></p>
+          <div class="cta">
+            <a class="btn" href="https://calendly.com/richard-mclean-relay-station/book-a-call" target="_blank" rel="noopener noreferrer">Book a call</a>
+            <a class="text-link" href="mailto:richard@richardangelomclean.com">Email me</a>
+          </div>
+        </div>
+        <figure class="positioning__photo" style="margin:0">
+          <img src="assets/riftbound-la.jpg" alt="Richard at the switcher in the control room at the Riftbound Regional Qualifier in Los Angeles." width="1200" height="800" />
+        </figure>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="container" id="work" aria-labelledby="projects-heading">
-      <div class="projects__panel">
-        <div class="projects__header">
-          <h2 id="projects-heading" class="projects__title">Select Projects</h2>
-        </div>
-
-        <div class="carousel" aria-roledescription="carousel" aria-label="Select projects">
-          <div class="carousel__content" id="carousel-content" aria-live="polite">
-            <!-- Rendered by js/carousel.js -->
-          </div>
-
-          <div class="carousel__counter" id="carousel-counter" aria-live="polite">1 of 20</div>
-
-          <div class="carousel__nav">
-            <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Previous project" id="carousel-prev">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>
-            </button>
-            <button class="carousel__btn carousel__btn--next" type="button" aria-label="Next project" id="carousel-next">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" fill="currentColor"/></svg>
-            </button>
-          </div>
-        </div>
+    <!-- Select Projects -->
+    <section class="wrap section" id="work" aria-labelledby="projects-heading">
+      <div class="section__header">
+        <h2 id="projects-heading" class="heading">Select Projects</h2>
+        <p class="label counter" id="projects-counter" aria-live="polite"></p>
       </div>
+      <ul class="cards" id="projects-list"></ul>
+      <div class="pager pager--many" id="projects-pager"></div>
     </section>
 
     <!-- Video Case Studies -->
-    <section class="container" id="case-studies" aria-labelledby="case-studies-heading">
-      <div class="case-studies__panel">
-        <div class="case-studies__header">
-          <h2 id="case-studies-heading" class="case-studies__title">Video Case Studies</h2>
+    <section class="wrap section case" id="case-studies" aria-labelledby="case-heading">
+      <div class="section__header">
+        <h2 id="case-heading" class="heading">Video Case Studies</h2>
+        <p class="label counter" id="case-counter" aria-live="polite"></p>
+      </div>
+      <div class="case__video" id="case-video"></div>
+      <div class="case__details">
+        <div>
+          <p class="label label--role" id="case-role"></p>
+          <h3 class="case__brand" id="case-brand"></h3>
+          <p class="small" id="case-show"></p>
         </div>
-
-        <div class="carousel" aria-roledescription="carousel" aria-label="Video case studies">
-          <div class="carousel__content" id="cs-carousel-content" aria-live="polite">
-            <!-- Rendered by js/case-studies.js -->
-          </div>
-
-          <div class="carousel__counter" id="cs-carousel-counter" aria-live="polite">1 of 3</div>
+        <div>
+          <p class="lead case__preview" id="case-preview"></p>
+          <button class="text-link" type="button" id="case-more">
+            Read the full case study
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
       </div>
+      <div class="pager" id="case-pager"></div>
     </section>
 
     <!-- About -->
-    <section class="container" id="about" aria-labelledby="about-heading">
+    <section class="wrap section about" id="about" aria-labelledby="about-heading">
       <div class="about__grid">
+        <div class="about__text">
+          <h2 id="about-heading" class="heading">About</h2>
+          <p class="lead">I've worked in live streaming and multi-camera production since 2010, across corporate events, TCG tournaments and esports, comedy specials, cooking shows, live music, and game shows. I'm based in Seattle and work with productions locally and worldwide.</p>
+          <p>I'm typically hired as a director, technical director, or technical producer. My sweet spot is highly technical or experimental shows with audience participation and interactivity. I work alongside engineers to map out the signal path and design custom workflows, and with producers to build the run of show, develop the content, and rehearse the performances of both talent and crew. I've switched shows on Ross, ATEM, Roland, and vMix.</p>
+          <p>Since 2024 I've designed and taught "Building Community Through Live Streaming," a graduate course at the University of Washington that helps professionals understand what live streaming can do that pre-recorded content can't, and why it matters. The course is where my experience in production meets my interest in brand strategy and community design, and where I get to develop those ideas with a new generation of communications professionals.</p>
+        </div>
+        <div class="about__photo">
+          <img src="assets/headshot.jpg" alt="Portrait of Richard Angelo McLean smiling in a button-down shirt against a brick wall background." width="800" height="1000" loading="lazy" />
+        </div>
+      </div>
+      <ul class="facts">
+        <li><strong>2010</strong><span class="small">Started in live multi-camera production</span></li>
+        <li><strong>2022</strong><span class="small">Emmy for my work on <a href="https://www.seattletimes.com/entertainment/music/how-pandemic-project-sessions-in-place-won-an-emmy-award/" target="_blank" rel="noopener noreferrer">Sessions in Place</a></span></li>
+        <li><strong>2024</strong><span class="small">Designed and teach a UW graduate course</span></li>
+      </ul>
+    </section>
+
+    <!-- How I Think -->
+    <section class="wrap section" id="influences" aria-labelledby="influences-heading">
+      <div class="section__header">
         <div>
-          <h2 id="about-heading" class="about__header">About</h2>
-          <div class="about__body">
-            <p>I've worked in live streaming and multi-camera production since 2010, across corporate events, TCG tournaments and esports, comedy specials, cooking shows, live music, and game shows. I'm based in Seattle and work with productions locally and worldwide.</p>
-            <p>I'm typically hired as a director, technical director, or technical producer. My sweet spot is highly technical or experimental shows with audience participation and interactivity. I work alongside engineers to map out the signal path and design custom workflows, and with producers to build the run of show, develop the content, and rehearse the performances of both talent and crew. I've switched shows on Ross, ATEM, Roland, and vMix.</p>
-            <p>Since 2024 I've designed and taught "Building Community Through Live Streaming," a graduate course at the University of Washington that helps professionals understand what live streaming can do that pre-recorded content can't, and why it matters. The course is where my experience in production meets my interest in brand strategy and community design, and where I get to develop those ideas with a new generation of communications professionals.</p>
-            <p>In 2022 I won an Emmy for my work on <a href="https://www.seattletimes.com/entertainment/music/how-pandemic-project-sessions-in-place-won-an-emmy-award/" target="_blank" rel="noopener noreferrer">Sessions in Place</a>.</p>
-          </div>
+          <h2 id="influences-heading" class="heading">How I Think</h2>
+          <p class="section__intro">A collection of books and courses that changed the way I approach my work.</p>
         </div>
-        <div class="about__headshot">
-          <img src="assets/headshot.jpg" alt="Portrait of Richard Angelo McLean smiling in a button-down shirt against a brick wall background." width="800" height="1000" />
-        </div>
+        <p class="label counter" id="books-counter" aria-live="polite"></p>
       </div>
-    </section>
-
-    <!-- Influences / How I Think -->
-    <section class="container" id="influences" aria-labelledby="influences-heading">
-      <div class="influences__panel">
-        <div class="influences__header">
-          <h2 id="influences-heading" class="influences__title">How I Think</h2>
-        </div>
-        <p class="influences__intro">A collection of books and courses that changed the way I approach my work.</p>
-
-        <div class="influences__carousel" aria-roledescription="carousel" aria-label="Book influences">
-          <div class="influences__content-wrapper">
-            <div class="influences__card" id="influences-content" aria-live="polite">
-              <!-- Rendered by js/influences.js -->
-            </div>
-
-            <!-- Arrows flanking content inside the panel -->
-            <button class="influences__btn influences__btn--prev" type="button" aria-label="Previous book" id="influences-prev">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/></svg>
-            </button>
-            <button class="influences__btn influences__btn--next" type="button" aria-label="Next book" id="influences-next">
-              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8.59 16.59 10 18l6-6-6-6-1.41 1.41L13.17 12z" fill="currentColor"/></svg>
-            </button>
-          </div>
-
-          <div class="influences__counter" id="influences-counter" aria-live="polite">1 of 16</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="container" id="contact" aria-labelledby="contact-heading">
-      <div class="contact__card">
-        <h2 id="contact-heading" class="contact__title">Have a project coming up?</h2>
-        <div class="contact__actions">
-          <a class="contact__btn" href="https://calendly.com/richard-mclean-relay-station/book-a-call" target="_blank" rel="noopener noreferrer">Book an intro call</a>
-          <span class="contact__email">richard@richardangelomclean.com</span>
-        </div>
-        <div class="contact__social">
-          <a href="https://www.linkedin.com/in/richard-angelo-mclean/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://substack.com/@richardangelomclean" target="_blank" rel="noopener noreferrer">Substack</a>
-        </div>
-      </div>
+      <ul class="books" id="books-list"></ul>
+      <div class="pager pager--many" id="books-pager"></div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <div class="footer__copy">© 2026 Richard Angelo McLean · Seattle, WA. Built with intention using Google Stitch and Claude Cowork.</div>
-      <div class="footer__links">
+  <!-- Contact -->
+  <footer class="contact theme-dark" id="contact">
+    <div class="wrap">
+      <h2 class="heading">Have a project coming up?</h2>
+      <div class="contact__actions">
+        <a class="btn" href="https://calendly.com/richard-mclean-relay-station/book-a-call" target="_blank" rel="noopener noreferrer">Book a call</a>
+        <a class="contact__email" href="mailto:richard@richardangelomclean.com">richard@richardangelomclean.com</a>
+      </div>
+      <div class="contact__social label">
         <a href="https://www.linkedin.com/in/richard-angelo-mclean/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://substack.com/@richardangelomclean" target="_blank" rel="noopener noreferrer">Substack</a>
       </div>
+      <p class="footer">© 2026 Richard Angelo McLean · Seattle, WA. Built with intention using Google Stitch and Claude Cowork.</p>
     </div>
   </footer>
 
-  <script src="js/carousel.js" defer></script>
-  <script src="js/case-studies.js" defer></script>
-  <script src="js/influences.js" defer></script>
+  <!-- Full-screen view: projects, case studies, books and the reel all open here -->
+  <dialog class="viewer theme-dark" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__inner">
+      <div class="viewer__top">
+        <p class="label" id="viewer-counter"></p>
+        <button class="round" type="button" id="viewer-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="viewer__stage">
+        <button class="round round--big" type="button" data-step="-1" aria-label="Previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="viewer__media" id="viewer-media"></div>
+        <button class="round round--big" type="button" data-step="1" aria-label="Next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="viewer__nav-phone">
+        <button class="round" type="button" data-step="-1" aria-label="Previous">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="round" type="button" data-step="1" aria-label="Next">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="viewer__details" id="viewer-details"></div>
+    </div>
+  </dialog>
 
-  <script src="js/landscape.js" defer></script>
-  <script src="js/nav-scroll.js" defer></script>
-  <script src="js/nav-toggle.js" defer></script>
+  <script src="js/site.js" defer></script>
 
   <!-- Cloudflare Web Analytics -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "78a08e1334814730b1b8f384d3ca0ebf"}'></script>
