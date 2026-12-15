@@ -222,7 +222,7 @@
       render: function (p) {
         var m = p.media || {};
         var media = m.type === "video"
-          ? '<video src="' + esc(m.src) + '" poster="' + esc(posterFor(p)) + '" controls autoplay playsinline></video>'
+          ? '<video src="' + esc(m.src) + '" poster="' + esc(posterFor(p)) + '" muted autoplay loop playsinline disablepictureinpicture aria-label="' + esc(m.alt || "") + '"></video>'
           : '<img src="' + esc(m.src) + '" alt="' + esc(m.alt || "") + '" />';
         return { media: media, details: detailsHtml(p.role, p.brand, p.subtitle, paras(p.description)) };
       }
@@ -244,26 +244,43 @@
       var c = e.target.closest(".card");
       if (c) viewerOpen(projectSet, Number(c.getAttribute("data-i")), c);
     });
-    // silent clip on hover, desktop only
-    list.addEventListener("mouseover", function (e) {
-      if (!canHover.matches || calm.matches) return;
-      var c = e.target.closest(".card"); if (!c) return;
+    // The clips are silent loops, picked for how they look. They play muted,
+    // with no player controls: on hover (desktop), or when a card is in view (phone swipe row).
+    function startClip(c) {
       var p = projects[Number(c.getAttribute("data-i"))];
-      if (!p.media || p.media.type !== "video") return;
+      if (!p.media || p.media.type !== "video" || calm.matches) return;
       var box = c.querySelector(".card__media"), v = box.querySelector("video");
       if (!v) {
         v = document.createElement("video");
         v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.src = p.media.src;
-        v.setAttribute("aria-hidden", "true");
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
         v.addEventListener("playing", function () { v.classList.add("is-playing"); });
         box.appendChild(v);
       }
       var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    }
+    function stopClip(c) {
+      var v = c.querySelector("video"); if (v) { v.pause(); v.classList.remove("is-playing"); }
+    }
+    list.addEventListener("mouseover", function (e) {
+      if (!canHover.matches) return;
+      var c = e.target.closest(".card"); if (c) startClip(c);
     });
     list.addEventListener("mouseout", function (e) {
       var c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return;
-      var v = c.querySelector("video"); if (v) { v.pause(); v.classList.remove("is-playing"); }
+      stopClip(c);
     });
+    // phone: the card that's mostly in view loops, the rest pause
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var c = en.target;
+          if (phone.matches && en.intersectionRatio >= 0.6) startClip(c); else if (phone.matches) stopClip(c);
+        });
+      }, { threshold: [0, 0.6] });
+      list.querySelectorAll(".card").forEach(function (c) { io.observe(c); });
+      phone.addEventListener("change", function () { if (!phone.matches) list.querySelectorAll(".card").forEach(stopClip); });
+    }
   }
   fetch("data/projects.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
