@@ -103,7 +103,7 @@
   <!-- Wistia Player (video case studies) -->
   <script src="https://fast.wistia.com/player.js" async></script>
 
-  <link rel="stylesheet" href="css/styles.css?v=20261215" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215b" />
 </head>
 <body>
 
@@ -166,15 +166,20 @@
     <section class="wrap section case" id="case-studies" aria-labelledby="case-heading">
       <div class="section__header">
         <h2 id="case-heading" class="heading">Video Case Studies</h2>
-        <div class="pager" id="case-pager"><p class="label counter" id="case-counter" aria-live="polite"></p></div>
       </div>
       <div class="case__card">
+      <!-- The case study's name sits on the same line as the controls that change it. -->
+      <div class="case__top">
+        <div class="case__name">
+          <h3 class="case__brand" id="case-brand"></h3>
+          <p class="small" id="case-show"></p>
+        </div>
+        <div class="pager" id="case-pager"><p class="label counter" id="case-counter" aria-live="polite"></p></div>
+      </div>
       <div class="case__video" id="case-video"></div>
       <div class="case__details">
         <div>
           <p class="label label--role" id="case-role"></p>
-          <h3 class="case__brand" id="case-brand"></h3>
-          <p class="small" id="case-show"></p>
         </div>
         <div>
           <p class="lead case__preview" id="case-preview"></p>
@@ -267,7 +272,7 @@
     </div>
   </dialog>
 
-  <script src="js/site.js?v=20261215" defer></script>
+  <script src="js/site.js?v=20261215b" defer></script>
 
   <!-- Cloudflare Web Analytics -->
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "78a08e1334814730b1b8f384d3ca0ebf"}'></script>

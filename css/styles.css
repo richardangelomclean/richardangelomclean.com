@@ -172,7 +172,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- Pager (lives in the section header) ---------- */
 .pager { display: flex; align-items: center; gap: 12px; flex: none; }
-.pager .counter { order: -1; margin-right: 12px; }
+.pager .counter { order: -1; margin-right: 12px; font-variant-numeric: tabular-nums; }
 .pager .btn { padding: 12px 20px; }
 
 /* ---------- Project cards ---------- */
@@ -204,8 +204,10 @@ h1, h2, h3, p { margin: 0; }
 .case__card { background: var(--surface); border-radius: 16px; padding: 48px 56px 0; }
 .case__video { background: #000; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; }
 .case__video wistia-player { display: block; width: 100%; height: 100%; }
-.case__details { display: grid; grid-template-columns: 352px 1fr; gap: 80px; padding: 32px 0 40px; min-height: 236px; }
-.case__brand { font-family: var(--font-display); font-weight: 800; font-size: var(--t-stat); line-height: 1; letter-spacing: -0.02em; margin: 10px 0; }
+.case__top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.case__name { display: grid; gap: 6px; }
+.case__details { display: grid; grid-template-columns: 352px 1fr; gap: 80px; padding: 32px 0 40px; min-height: 200px; }
+.case__brand { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 2.8vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
 .case__preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 20px; }
 
 /* ---------- About ---------- */
@@ -358,7 +360,8 @@ h1, h2, h3, p { margin: 0; }
 
   .case__card { padding: 16px 16px 0; border-radius: 14px; }
   .case__details { min-height: 0; padding: 20px 4px 24px; gap: 10px; }
-  .case__brand { font-size: var(--t-item); font-weight: 700; margin: 6px 0; }
+  .case__top { flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 16px; padding-top: 8px; }
+  .case__brand { font-size: var(--t-item); font-weight: 700; }
 
   .about { padding-top: 56px; }
   .about__grid { grid-template-columns: 1fr; gap: 20px; }

@@ -36,29 +36,22 @@
   var ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // ---------- Previous / Next control (one look everywhere) ----------
-  // Sits in the section header: Previous, the counter, Next (desktop shows the counter first).
+  // Previous, the counter, Next (desktop shows the counter first).
+  // Works like a carousel: Next on the last page cycles to the first, Previous on the first cycles to the last.
+  // Labels never change and buttons never grey out, so nothing moves.
   function Pager(el, label, onStep) {
     el.insertAdjacentHTML("afterbegin", '<button class="btn" type="button" data-dir="-1" aria-label="Previous ' + label + '">' + ICON_LEFT + "<span>Previous</span></button>");
     el.insertAdjacentHTML("beforeend", '<button class="btn" type="button" data-dir="1" aria-label="Next ' + label + '"><span>Next</span>' + ICON_RIGHT + "</button>");
     var prev = el.querySelector('[data-dir="-1"]'), next = el.querySelector('[data-dir="1"]');
-    var atEnd = null;
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-dir]");
-      if (!b || b.disabled) return;
-      // On the last page, Next becomes "Back to the start" instead of going dark.
-      if (b === next && atEnd) onStep(0, true); else onStep(Number(b.getAttribute("data-dir")));
+      if (b && !b.disabled) onStep(Number(b.getAttribute("data-dir")));
     });
     return function update(current, total) {
-      prev.disabled = current <= 0;
-      next.disabled = total < 2;
-      var end = total > 1 && current >= total - 1;
-      if (end === atEnd) return;
-      atEnd = end;
-      next.innerHTML = end ? ICON_BACK + "<span>Back to the start</span>" : "<span>Next</span>" + ICON_RIGHT;
-      next.setAttribute("aria-label", end ? "Back to the first " + label : "Next " + label);
-      next.classList.toggle("btn--restart", end);
+      prev.disabled = next.disabled = total < 2;
     };
   }
+  function wrap(i, n) { return ((i % n) + n) % n; }
 
   // ---------- paged list: pages on larger screens, swipe row on phones ----------
   function PagedList(opts) {
@@ -84,13 +77,13 @@
       });
     }
 
-    var update = Pager(opts.pager, opts.noun, function (dir, toStart) {
+    var update = Pager(opts.pager, opts.noun, function (dir) {
       if (phone.matches) {
-        index = toStart ? 0 : Math.max(0, Math.min(items.length - 1, index + dir));
+        index = wrap(index + dir, items.length);
         var target = lis[index];
         list.scrollTo({ left: target.offsetLeft - list.offsetLeft, behavior: calm.matches ? "auto" : "smooth" });
       } else {
-        page = toStart ? 0 : Math.max(0, Math.min(pages - 1, page + dir));
+        page = wrap(page + dir, pages);
         render();
         var top = opts.section.getBoundingClientRect().top;
         if (top < 0) opts.section.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
@@ -351,8 +344,8 @@
       noun: "Case study", items: caseStudies,
       render: function (c) { return { media: wistia(c.wistiaId), details: detailsHtml(c.role, c.brand, c.subtitle, paras(c.description)) }; }
     };
-    var update = Pager(document.getElementById("case-pager"), "case study", function (dir, toStart) {
-      current = toStart ? 0 : Math.max(0, Math.min(caseStudies.length - 1, current + dir)); render();
+    var update = Pager(document.getElementById("case-pager"), "case study", function (dir) {
+      current = wrap(current + dir, caseStudies.length); render();
     });
     function render() {
       var c = caseStudies[current];
