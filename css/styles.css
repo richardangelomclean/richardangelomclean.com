@@ -205,10 +205,11 @@ h1, h2, h3, p { margin: 0; }
 .case__card { background: var(--surface); border-radius: 16px; padding: 48px 56px 0; }
 .case__video { background: #000; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; }
 .case__video wistia-player { display: block; width: 100%; height: 100%; }
-.case__name { display: grid; gap: 10px; align-content: start; }
-.case__body .pager { justify-content: flex-end; margin-bottom: 20px; }
+.case__name { display: flex; flex-direction: column; gap: 10px; }
+.pager--case { padding-top: 18px; }
+.pager--case .counter { order: 1; margin: 0 0 0 8px; text-align: left; min-width: 0; }
 .case__details { display: grid; grid-template-columns: 352px 1fr; gap: 80px; padding: 32px 0 40px; min-height: 200px; }
-.case__brand { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 2.8vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
+.case__brand { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 2.8vw, 2.5rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
 .case__preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 20px; }
 
 /* ---------- About ---------- */
@@ -361,7 +362,9 @@ h1, h2, h3, p { margin: 0; }
 
   .case__card { padding: 16px 16px 0; border-radius: 14px; }
   .case__details { min-height: 0; padding: 20px 4px 24px; gap: 10px; }
-  .case__body .pager { justify-content: center; margin: 8px 0 16px; }
+  .case__name { min-height: 0; }
+  .pager--case { justify-content: center; padding-top: 12px; margin-bottom: 8px; }
+  .pager--case .counter { order: 0; margin: 0; min-width: 6.5em; text-align: center; }
   .section__header .pager { margin-left: 0; }
   .case__brand { font-size: var(--t-item); font-weight: 700; }
 
