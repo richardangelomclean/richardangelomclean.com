@@ -326,7 +326,9 @@ h1, h2, h3, p { margin: 0; }
   .hero__title { margin-top: 12px; }
   .br-phone { display: inline; }
   .heading { line-height: 1.1; }
-  .hero__roles .sep--break { display: block; height: 0; overflow: hidden; }
+  /* Dots only separate roles on the same line; on phone each role gets its own line. */
+  .hero__roles .sep { display: none; }
+  .hero__roles .role { display: block; line-height: 1.6; }
   .reel { margin-top: 20px; }
   .play__circle { width: 56px; height: 56px; }
   .play__circle svg { width: 18px; height: 20px; margin-left: 3px; }
