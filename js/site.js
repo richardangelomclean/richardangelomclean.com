@@ -41,13 +41,22 @@
     el.insertAdjacentHTML("afterbegin", '<button class="btn" type="button" data-dir="-1" aria-label="Previous ' + label + '">' + ICON_LEFT + "<span>Previous</span></button>");
     el.insertAdjacentHTML("beforeend", '<button class="btn" type="button" data-dir="1" aria-label="Next ' + label + '"><span>Next</span>' + ICON_RIGHT + "</button>");
     var prev = el.querySelector('[data-dir="-1"]'), next = el.querySelector('[data-dir="1"]');
+    var atEnd = null;
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-dir]");
-      if (b && !b.disabled) onStep(Number(b.getAttribute("data-dir")));
+      if (!b || b.disabled) return;
+      // On the last page, Next becomes "Back to the start" instead of going dark.
+      if (b === next && atEnd) onStep(0, true); else onStep(Number(b.getAttribute("data-dir")));
     });
     return function update(current, total) {
       prev.disabled = current <= 0;
-      next.disabled = current >= total - 1;
+      next.disabled = total < 2;
+      var end = total > 1 && current >= total - 1;
+      if (end === atEnd) return;
+      atEnd = end;
+      next.innerHTML = end ? ICON_BACK + "<span>Back to the start</span>" : "<span>Next</span>" + ICON_RIGHT;
+      next.setAttribute("aria-label", end ? "Back to the first " + label : "Next " + label);
+      next.classList.toggle("btn--restart", end);
     };
   }
 
@@ -75,13 +84,13 @@
       });
     }
 
-    var update = Pager(opts.pager, opts.noun, function (dir) {
+    var update = Pager(opts.pager, opts.noun, function (dir, toStart) {
       if (phone.matches) {
-        index = Math.max(0, Math.min(items.length - 1, index + dir));
+        index = toStart ? 0 : Math.max(0, Math.min(items.length - 1, index + dir));
         var target = lis[index];
         list.scrollTo({ left: target.offsetLeft - list.offsetLeft, behavior: calm.matches ? "auto" : "smooth" });
       } else {
-        page = Math.max(0, Math.min(pages - 1, page + dir));
+        page = toStart ? 0 : Math.max(0, Math.min(pages - 1, page + dir));
         render();
         var top = opts.section.getBoundingClientRect().top;
         if (top < 0) opts.section.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
@@ -342,8 +351,8 @@
       noun: "Case study", items: caseStudies,
       render: function (c) { return { media: wistia(c.wistiaId), details: detailsHtml(c.role, c.brand, c.subtitle, paras(c.description)) }; }
     };
-    var update = Pager(document.getElementById("case-pager"), "case study", function (dir) {
-      current = Math.max(0, Math.min(caseStudies.length - 1, current + dir)); render();
+    var update = Pager(document.getElementById("case-pager"), "case study", function (dir, toStart) {
+      current = toStart ? 0 : Math.max(0, Math.min(caseStudies.length - 1, current + dir)); render();
     });
     function render() {
       var c = caseStudies[current];
