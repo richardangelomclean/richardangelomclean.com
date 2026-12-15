@@ -32,6 +32,7 @@
 
   var ICON_LEFT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_RIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // ---------- Previous / Next control (one look everywhere) ----------
@@ -58,6 +59,22 @@
     var lis = Array.prototype.slice.call(list.children);
     var pages = Math.ceil(items.length / perPage);
 
+    // When the last page has an open slot, that slot offers a way back to the first page.
+    var endSlot = null;
+    if (opts.endCard && items.length % perPage !== 0) {
+      endSlot = document.createElement("li");
+      endSlot.className = "end-slot";
+      endSlot.innerHTML = '<button class="endcard" type="button">' + ICON_BACK + "<span>Back to the start</span></button>";
+      list.appendChild(endSlot);
+      endSlot.querySelector("button").addEventListener("click", function () {
+        page = 0; render();
+        var first = list.querySelector("li:not([hidden]) button");
+        if (first) first.focus({ preventScroll: true });
+        var top = opts.section.getBoundingClientRect().top;
+        if (top < 0) opts.section.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" });
+      });
+    }
+
     var update = Pager(opts.pager, opts.noun, function (dir) {
       if (phone.matches) {
         index = Math.max(0, Math.min(items.length - 1, index + dir));
@@ -74,11 +91,13 @@
     function render() {
       if (phone.matches) {
         lis.forEach(function (li) { li.hidden = false; });
+        if (endSlot) endSlot.hidden = true;
         counter.textContent = (index + 1) + " of " + items.length;
         update(index, items.length);
       } else {
         var start = page * perPage, end = Math.min(items.length, start + perPage);
         lis.forEach(function (li, i) { li.hidden = i < start || i >= end; });
+        if (endSlot) endSlot.hidden = page !== pages - 1;
         counter.textContent = (start + 1) + "–" + end + " of " + items.length;
         update(page, pages);
       }
@@ -228,7 +247,7 @@
       }
     };
     PagedList({
-      list: list, items: projects, perPage: 6, noun: "projects",
+      list: list, items: projects, perPage: 6, noun: "projects", endCard: true,
       counter: document.getElementById("projects-counter"),
       pager: document.getElementById("projects-pager"),
       section: document.getElementById("work"),

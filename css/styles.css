@@ -188,6 +188,15 @@ h1, h2, h3, p { margin: 0; }
 .card__media img { transition: transform 0.5s var(--ease); }
 .card:hover .card__media img { transform: scale(1.03); }
 .card__meta { padding-top: 20px; display: grid; gap: 8px; }
+.endcard {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); cursor: pointer;
+  background: var(--surface); color: var(--accent); font-weight: 600; font-size: var(--t-button);
+  transition: filter 0.2s var(--ease);
+}
+.endcard:hover { filter: brightness(0.96); }
+.endcard:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.endcard svg { width: 36px; height: 36px; }
 .card__role { color: var(--label); }
 .card:hover .item-title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
@@ -328,6 +337,7 @@ h1, h2, h3, p { margin: 0; }
   .cards > li, .books > li { flex: 0 0 300px; scroll-snap-align: start; }
   .books > li { flex-basis: 260px; }
   .cards > li[hidden], .books > li[hidden] { display: block; }
+  .cards > li.end-slot { display: none; }
   .book__well { height: 190px; padding: 20px 28px; }
   .pager { gap: 14px; margin-top: 10px; }
   .pager .counter { order: 0; margin: 0; min-width: 4.5em; text-align: center; }
