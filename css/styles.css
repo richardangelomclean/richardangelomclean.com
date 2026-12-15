@@ -129,7 +129,7 @@ h1, h2, h3, p { margin: 0; }
   line-height: 1; letter-spacing: -0.03em;
 }
 .hero__title .accent { color: var(--accent); }
-.hero__title .br-phone { display: none; }
+.br-phone { display: none; }
 
 .media-button {
   position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer;
@@ -324,7 +324,9 @@ h1, h2, h3, p { margin: 0; }
 
   .hero { padding-top: 16px; padding-bottom: 40px; text-align: center; }
   .hero__title { margin-top: 12px; }
-  .hero__title .br-phone { display: inline; }
+  .br-phone { display: inline; }
+  .heading { line-height: 1.1; }
+  .hero__roles .sep--break { display: block; height: 0; overflow: hidden; }
   .reel { margin-top: 20px; }
   .play__circle { width: 56px; height: 56px; }
   .play__circle svg { width: 18px; height: 20px; margin-left: 3px; }

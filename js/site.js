@@ -156,7 +156,7 @@
     vCounter.textContent = vSet.items.length > 1 ? vSet.noun + " " + (vIndex + 1) + " of " + vSet.items.length : vSet.noun;
     viewer.querySelectorAll("[data-step]").forEach(function (b) {
       var dir = Number(b.getAttribute("data-step"));
-      b.disabled = vSet.items.length < 2 || (dir < 0 ? vIndex === 0 : vIndex === vSet.items.length - 1);
+      b.disabled = vSet.items.length < 2;  // cycles like the section carousels, never greys out
       b.hidden = vSet.items.length < 2;
     });
     if (out.after) out.after(vMedia);
@@ -172,9 +172,8 @@
   }
   function viewerStep(dir) {
     if (!vSet) return;
-    var n = vIndex + dir;
-    if (n < 0 || n >= vSet.items.length) return;
-    vIndex = n; viewerShow();
+    if (vSet.items.length < 2) return;
+    vIndex = wrap(vIndex + dir, vSet.items.length); viewerShow();
   }
   viewer.addEventListener("click", function (e) {
     var b = e.target.closest("[data-step]");
