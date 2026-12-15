@@ -132,7 +132,7 @@
       <h1 id="hero-heading" class="hero__title">Live <span class="accent">Multi&#8209;Camera</span><br class="br-phone" /> Production</h1>
 
       <button class="media-button reel" type="button" id="reel-button" aria-label="Watch the reel">
-        <img src="assets/projects/posters/red-bull-home-ground.jpg" alt="" />
+        <img src="assets/reel-poster.jpg" alt="" />
         <span class="play" aria-hidden="true">
           <span class="play__circle"><svg viewBox="0 0 32 36"><path d="M4 2L30 18L4 34Z" fill="currentColor"/></svg></span>
           Watch the reel
@@ -157,18 +157,18 @@
     <section class="wrap section" id="work" aria-labelledby="projects-heading">
       <div class="section__header">
         <h2 id="projects-heading" class="heading">Select Projects</h2>
-        <p class="label counter" id="projects-counter" aria-live="polite"></p>
+        <div class="pager" id="projects-pager"><p class="label counter" id="projects-counter" aria-live="polite"></p></div>
       </div>
       <ul class="cards" id="projects-list"></ul>
-      <div class="pager pager--many" id="projects-pager"></div>
     </section>
 
     <!-- Video Case Studies -->
     <section class="wrap section case" id="case-studies" aria-labelledby="case-heading">
       <div class="section__header">
         <h2 id="case-heading" class="heading">Video Case Studies</h2>
-        <p class="label counter" id="case-counter" aria-live="polite"></p>
+        <div class="pager" id="case-pager"><p class="label counter" id="case-counter" aria-live="polite"></p></div>
       </div>
+      <div class="case__card">
       <div class="case__video" id="case-video"></div>
       <div class="case__details">
         <div>
@@ -184,7 +184,7 @@
           </button>
         </div>
       </div>
-      <div class="pager" id="case-pager"></div>
+      </div>
     </section>
 
     <!-- About -->
@@ -214,10 +214,9 @@
           <h2 id="influences-heading" class="heading">How I Think</h2>
           <p class="section__intro">A collection of books and courses that changed the way I approach my work.</p>
         </div>
-        <p class="label counter" id="books-counter" aria-live="polite"></p>
+        <div class="pager" id="books-pager"><p class="label counter" id="books-counter" aria-live="polite"></p></div>
       </div>
       <ul class="books" id="books-list"></ul>
-      <div class="pager pager--many" id="books-pager"></div>
     </section>
 
   </main>

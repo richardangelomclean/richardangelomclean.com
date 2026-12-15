@@ -35,12 +35,11 @@
   var ICON_OPEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // ---------- Previous / Next control (one look everywhere) ----------
+  // Sits in the section header: Previous, the counter, Next (desktop shows the counter first).
   function Pager(el, label, onStep) {
-    el.innerHTML =
-      '<button class="btn" type="button" data-dir="-1" aria-label="Previous ' + label + '">' + ICON_LEFT + "Previous</button>" +
-      '<div class="dots" aria-hidden="true"></div>' +
-      '<button class="btn" type="button" data-dir="1" aria-label="Next ' + label + '">Next' + ICON_RIGHT + "</button>";
-    var prev = el.querySelector('[data-dir="-1"]'), next = el.querySelector('[data-dir="1"]'), dots = el.querySelector(".dots");
+    el.insertAdjacentHTML("afterbegin", '<button class="btn" type="button" data-dir="-1" aria-label="Previous ' + label + '">' + ICON_LEFT + "<span>Previous</span></button>");
+    el.insertAdjacentHTML("beforeend", '<button class="btn" type="button" data-dir="1" aria-label="Next ' + label + '"><span>Next</span>' + ICON_RIGHT + "</button>");
+    var prev = el.querySelector('[data-dir="-1"]'), next = el.querySelector('[data-dir="1"]');
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-dir]");
       if (b && !b.disabled) onStep(Number(b.getAttribute("data-dir")));
@@ -48,10 +47,6 @@
     return function update(current, total) {
       prev.disabled = current <= 0;
       next.disabled = current >= total - 1;
-      if (dots.children.length !== total) {
-        dots.innerHTML = new Array(total + 1).join("<span></span>");
-      }
-      Array.prototype.forEach.call(dots.children, function (d, i) { d.classList.toggle("is-current", i === current); });
     };
   }
 
@@ -102,8 +97,26 @@
       });
     }, { passive: true });
 
-    phone.addEventListener("change", function () { index = 0; list.scrollLeft = 0; render(); });
+    // Keep the section the same height on every page (even the last, shorter one),
+    // so nothing below it moves when you page through.
+    function lockHeight() {
+      list.style.minHeight = "";
+      if (phone.matches) return;
+      var keep = page, tallest = 0;
+      for (var p = 0; p < pages; p++) {
+        lis.forEach(function (li, i) { li.hidden = i < p * perPage || i >= (p + 1) * perPage; });
+        tallest = Math.max(tallest, list.offsetHeight);
+      }
+      page = keep; render();
+      list.style.minHeight = tallest + "px";
+    }
+    var resizeTimer;
+    window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(lockHeight, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockHeight);
+
+    phone.addEventListener("change", function () { index = 0; list.scrollLeft = 0; render(); lockHeight(); });
     render();
+    lockHeight();
   }
 
   // ---------- full-screen view ----------
@@ -195,7 +208,9 @@
   // ---------- Select Projects ----------
   function posterFor(p) {
     if (!p.media) return "";
-    return p.media.type === "video" ? "assets/projects/posters/" + p.id + ".jpg" : p.media.src;
+    if (p.media.type !== "video") return p.media.src;
+    var file = p.media.src.split("/").pop().replace(/\.[^.]+$/, "");
+    return "assets/projects/posters/" + file + ".jpg";
   }
   function initProjects(data) {
     var projects = (data && data.projects) || [];
