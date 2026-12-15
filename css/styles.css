@@ -172,7 +172,8 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- Pager (lives in the section header) ---------- */
 .pager { display: flex; align-items: center; gap: 12px; flex: none; }
-.pager .counter { order: -1; margin-right: 12px; font-variant-numeric: tabular-nums; }
+.pager .counter { order: -1; margin-right: 12px; font-variant-numeric: tabular-nums; min-width: 8.5em; text-align: right; }
+.section__header .pager { margin-left: auto; }
 .pager .btn { padding: 12px 20px; }
 
 /* ---------- Project cards ---------- */
@@ -204,8 +205,8 @@ h1, h2, h3, p { margin: 0; }
 .case__card { background: var(--surface); border-radius: 16px; padding: 48px 56px 0; }
 .case__video { background: #000; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; }
 .case__video wistia-player { display: block; width: 100%; height: 100%; }
-.case__top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-.case__name { display: grid; gap: 6px; }
+.case__name { display: grid; gap: 10px; align-content: start; }
+.case__body .pager { justify-content: flex-end; margin-bottom: 20px; }
 .case__details { display: grid; grid-template-columns: 352px 1fr; gap: 80px; padding: 32px 0 40px; min-height: 200px; }
 .case__brand { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 2.8vw, 2.75rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
 .case__preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 20px; }
@@ -350,7 +351,7 @@ h1, h2, h3, p { margin: 0; }
   .cards > li[hidden], .books > li[hidden] { display: block; }
   .cards > li.end-slot { display: none; }
   .pager { gap: 14px; margin-top: 10px; }
-  .pager .counter { order: 0; margin: 0; min-width: 4.5em; text-align: center; }
+  .pager .counter { order: 0; margin: 0; min-width: 6.5em; text-align: center; }
   .pager .btn { padding: 10px 14px; }
   .pager .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .reel .play { flex-direction: row; justify-content: center; align-items: flex-end; padding-bottom: 6%; gap: 10px; }
@@ -360,7 +361,8 @@ h1, h2, h3, p { margin: 0; }
 
   .case__card { padding: 16px 16px 0; border-radius: 14px; }
   .case__details { min-height: 0; padding: 20px 4px 24px; gap: 10px; }
-  .case__top { flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 16px; padding-top: 8px; }
+  .case__body .pager { justify-content: center; margin: 8px 0 16px; }
+  .section__header .pager { margin-left: 0; }
   .case__brand { font-size: var(--t-item); font-weight: 700; }
 
   .about { padding-top: 56px; }
