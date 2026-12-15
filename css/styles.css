@@ -222,15 +222,24 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- Books ---------- */
 .books { display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; gap: 24px; list-style: none; margin: 0; padding: 0; }
 .books > li[hidden] { display: none; }
+/* Every book or course sits in the same book-shaped frame (2:3), so all tiles match.
+   Covers that aren't book-shaped are centered, with a soft blur of their own image filling the frame. */
 .book {
   display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; padding: 0; border: 0; cursor: pointer;
-  background: var(--raised); border-radius: var(--radius); overflow: hidden; color: inherit;
+  background: none; color: inherit;
+}
+.book__well {
+  position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 6px; background: var(--surface);
+  box-shadow: 0 1px 2px rgba(30, 32, 40, 0.10), 0 10px 28px rgba(30, 32, 40, 0.16);
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.book:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(30, 32, 40, 0.12); }
-.book__well { display: block; background: var(--surface); height: 220px; padding: 24px 32px; }
-.book__well img { width: 100%; height: 100%; object-fit: contain; }
-.book__text { padding: 18px 20px 20px; display: grid; gap: 4px; flex: 1; align-content: start; }
+.book__well::before {
+  content: ""; position: absolute; top: -12%; left: -12%; right: -12%; bottom: -12%;
+  background: var(--cover) center / cover; filter: blur(22px) saturate(1.1); opacity: 0.85;
+}
+.book__well img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.book:hover .book__well { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(30, 32, 40, 0.10), 0 16px 36px rgba(30, 32, 40, 0.20); }
+.book__text { padding: 20px 0 0; display: grid; gap: 4px; flex: 1; align-content: start; }
 .book__title { font-weight: 600; font-size: var(--t-button); line-height: 1.3; }
 .book__link { margin-top: 12px; }
 
@@ -338,7 +347,6 @@ h1, h2, h3, p { margin: 0; }
   .books > li { flex-basis: 260px; }
   .cards > li[hidden], .books > li[hidden] { display: block; }
   .cards > li.end-slot { display: none; }
-  .book__well { height: 190px; padding: 20px 28px; }
   .pager { gap: 14px; margin-top: 10px; }
   .pager .counter { order: 0; margin: 0; min-width: 4.5em; text-align: center; }
   .pager .btn { padding: 10px 14px; }

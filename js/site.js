@@ -390,7 +390,7 @@
         section: document.getElementById("influences"),
         renderItem: function (b, i) {
           return '<button class="book" type="button" data-i="' + i + '">' +
-            '<span class="book__well"><img src="' + esc(b.cover) + '" alt="Cover of ' + esc(b.title) + '" loading="lazy" /></span>' +
+            '<span class="book__well" style="--cover:url(&quot;' + esc(encodeURI("/" + b.cover.replace(/^\//, ""))) + '&quot;)"><img src="' + esc(b.cover) + '" alt="Cover of ' + esc(b.title) + '" loading="lazy" /></span>' +
             '<span class="book__text"><span class="book__title">' + esc(b.title) + '</span><span class="small">' + esc(b.author) + "</span>" +
             '<span class="text-link book__link">What I learned' + ICON_OPEN + "</span></span></button>";
         }
